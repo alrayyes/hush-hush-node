@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.3.41](https://github.com/alrayyes/hush-hush-node/compare/sdk-v6.3.40...sdk-v6.3.41) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the bun-dependencies group across 1 directory with 3 updates ([#303](https://github.com/alrayyes/hush-hush-node/issues/303)) ([845a966](https://github.com/alrayyes/hush-hush-node/commit/845a966752fafd6ee1e2c7aac96552b34c1fb426))
+* **deps-dev:** bump the bun-dependencies group across 1 directory with 3 updates ([#305](https://github.com/alrayyes/hush-hush-node/issues/305)) ([f075715](https://github.com/alrayyes/hush-hush-node/commit/f07571563b7afbd2e0db9512967fa00de6d020f4))
+* **deps-dev:** bump the bun-dependencies group across 1 directory with 6 updates ([#307](https://github.com/alrayyes/hush-hush-node/issues/307)) ([9069495](https://github.com/alrayyes/hush-hush-node/commit/906949537b3073618d778a4a578316eb9e0745c0))
+* **deps-dev:** bump the bun-dependencies group with 2 updates ([#299](https://github.com/alrayyes/hush-hush-node/issues/299)) ([4a35ae6](https://github.com/alrayyes/hush-hush-node/commit/4a35ae629b8ccded60958398f6f9e9d21f92313c))
+* **deps-dev:** bump the bun-dependencies group with 3 updates ([#301](https://github.com/alrayyes/hush-hush-node/issues/301)) ([7eaca67](https://github.com/alrayyes/hush-hush-node/commit/7eaca676e01cbc750d095639bd5b13eb1ec41dc9))
+
 ## [6.3.40](https://github.com/alrayyes/hush-hush-node/compare/sdk-v6.3.39...sdk-v6.3.40) (2026-10-26)
 
 
