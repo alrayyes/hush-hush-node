@@ -26,6 +26,8 @@ if [ "$#" -gt 0 ]; then
   exec docker run --rm -v "$PWD:/work" -w /work "$IMAGE" "$@"
 fi
 
+./scripts/test-vale-pins.sh
+
 if command -v vale >/dev/null 2>&1; then
   vale sync
   vale README.md CONTRIBUTING.md CLAUDE.md SECURITY.md
