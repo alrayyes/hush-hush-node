@@ -66,7 +66,10 @@ pre-push:
       run: ./scripts/lint-vale.sh
 
     - name: actionlint
-      run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7
+      run: ./scripts/hook-tool.sh actionlint
+
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/vale.sh scripts/lint-vale.sh scripts/lint-ltex.sh
 
     - name: precommit-staged-only
       run: ./scripts/test-precommit-staged.sh
