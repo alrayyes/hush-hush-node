@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.3.42](https://github.com/alrayyes/hush-hush-node/compare/sdk-v6.3.41...sdk-v6.3.42) (2026-12-02)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the bun-dependencies group with 2 updates ([#317](https://github.com/alrayyes/hush-hush-node/issues/317)) ([a131446](https://github.com/alrayyes/hush-hush-node/commit/a131446412fd4caee631487dade7447502ec1473))
+
 ## [6.3.41](https://github.com/alrayyes/hush-hush-node/compare/sdk-v6.3.40...sdk-v6.3.41) (2026-12-01)
 
 
