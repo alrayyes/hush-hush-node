@@ -64,8 +64,8 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.9",
-    "@commitlint/cli": "21.2.4",
-    "@commitlint/config-conventional": "21.2.4",
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
     "@pact-foundation/pact": "17.1.4",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
