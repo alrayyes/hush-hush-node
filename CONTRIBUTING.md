@@ -88,6 +88,8 @@ with no fix stays in that issue until one ships.
 `perf`/`test`/`build`/`ci`/`chore`/`revert`. Subject under 50 characters,
 lowercase, no trailing full stop. commitlint enforces the shape at
 commit-msg and again in CI.
+Dependabot can't wrap its commit bodies, so CI lints only the subject of its
+commits (`scripts/lint-commits.sh`).
 
 A regeneration pull request's commit message is written by `codegen.yml`,
 not by a person — its bump marker (`fix:` vs. `fix!:` + `BREAKING CHANGE:`)
