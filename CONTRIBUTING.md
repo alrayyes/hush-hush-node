@@ -22,7 +22,7 @@ Vale, the grammar check, `actionlint` and the secret scan run from container
 images, so a machine needs Docker and nothing else. `scripts/vale.sh` runs the
 [`alrayyes/vale`](https://github.com/alrayyes/vale) image, which carries the
 Google and `proselint` styles, and `scripts/hook-tool.sh` runs the rest. Each image
-is pinned once, by tag and digest, in `.github/<tool>/Dockerfile`, and Dependabot
+is pinned once, by tag and digest, in `docker/<tool>/Dockerfile`, and Dependabot
 bumps it there.
 
 This repo pulls hush-hush's OpenAPI spec in as a git submodule. Clone with
