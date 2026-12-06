@@ -28,10 +28,7 @@ const client = new Client("https://hush-hush.example.com", {
 });
 
 // Create is a write operation — it needs the credential above.
-await client.createObject(
-  "my-first-secret",
-  new TextEncoder().encode("already-sealed-ciphertext"),
-);
+await client.createObject("my-first-secret", new TextEncoder().encode("already-sealed-ciphertext"));
 
 // Get needs a credential too - the apiKey above works (a write credential
 // already reads any object, unrestricted), or a narrower consumer read

@@ -36,7 +36,7 @@ components["schemas"]["X"]` aliases.** TypeDoc can't attach a stable
 - **No TypeScript-specific GitHub-native scaffold sibling existed yet** when
   this repo was built (only `scaffold-go-api` does, per
   `skills/repo-creation/`) — every config file here (`biome.json`, lefthook,
-  commitlint, markdownlint, prettier, all eight workflows) was hand-assembled
+  commitlint, markdownlint, Biome, all eight workflows) was hand-assembled
   rather than cloned from a sibling. Flagged to the dotfiles maintainers.
 - **`HUSH_HUSH_STAGING_URL`/`HUSH_HUSH_STAGING_API_KEY` secrets aren't set
   yet.** `e2e.yml`'s smoke tests skip cleanly until a maintainer adds them —

@@ -1,6 +1,10 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
   "files": {
     "includes": [
       "**",
@@ -9,7 +13,14 @@
       "!coverage",
       "!site",
       "!.release-please-manifest.json",
-      "!**/*.md"
+      "!node_modules",
+      "!package-lock.json",
+      "!CHANGELOG.md",
+      "!openspec/proposal.md",
+      "!openspec/design.md",
+      "!openspec/tasks.md",
+      "!openspec/specs",
+      "!.claude"
     ]
   },
   "formatter": {
@@ -37,8 +48,28 @@
   "overrides": [
     {
       "includes": ["src/generated/**"],
-      "linter": { "enabled": false },
-      "formatter": { "enabled": true }
+      "linter": {
+        "enabled": false
+      },
+      "formatter": {
+        "enabled": true
+      }
     }
-  ]
+  ],
+  "markdown": {
+    "parser": {
+      "frontmatter": true
+    },
+    "formatter": {
+      "enabled": true
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true
+    }
+  }
 }

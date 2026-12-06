@@ -37,7 +37,7 @@ bun run typecheck
 bun run test                 # unit tests only; contract/pact need extra setup, see ci.yml
 ./scripts/generate.sh        # regenerate src/generated/types.ts from the pinned spec
 
-bun run format:check         # prettier --check, add :write to fix
+bun run format:check         # biome format, add :write to fix
 bun run lint:md
 bun run audit                # bun audit, the whole lockfile
 ```
