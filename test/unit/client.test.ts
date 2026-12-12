@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { APIError, Client } from "../../src/index.js";
 import { createFakeFetch } from "./fake-fetch.js";
 
@@ -218,6 +218,10 @@ describe("Audit log query", () => {
   });
 
   it("never sends a read token, and rejects with the server's 401", async () => {
+    vi.stubEnv("HUSH_HUSH_API_KEY", undefined);
+    onTestFinished(() => {
+      vi.unstubAllEnvs();
+    });
     const { fetch, requests } = createFakeFetch([
       { status: 401, body: JSON.stringify({ error: "unauthorized" }) },
     ]);
