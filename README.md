@@ -36,8 +36,8 @@ await client.createObject("my-first-secret", new TextEncoder().encode("already-s
 const value = await client.getObject("my-first-secret");
 console.log(`got ${value.byteLength} bytes of sealed ciphertext`);
 
-// The audit log records every read and write; querying it needs no
-// credential either, and resolves with the full matching result set
+// The audit log records every read and write; querying it needs the API
+// key, and resolves with the full matching result set
 // (there's no pagination on this endpoint).
 for (const entry of await client.queryAuditLog()) {
   console.log(entry.action, entry.object_id, entry.timestamp);
@@ -51,9 +51,10 @@ await client.updateConsumer("homelab/new-device", { publicKey: "age1..." });
 ```
 
 The API key is required for write operations (create/update/delete, plus
-adding/updating/deleting a consumer), for listing consumers, and — unless
-a narrower `readToken` is set instead — for `getObject`; every other read
-(used-by, audit-log query) works without one. `readToken` (or
+adding/updating/deleting a consumer), for listing consumers, for querying
+the audit log, and — unless a narrower `readToken` is set instead — for
+`getObject`; the used-by query and the health check work without one. The
+audit log spans every object, so a `readToken` can't read it. `readToken` (or
 `HUSH_HUSH_READ_TOKEN`) is only consulted when `apiKey` isn't set, and
 only ever changes what `getObject` sends - hush-hush scopes it to
 whichever consumer it's bound to, via the object's own recorded

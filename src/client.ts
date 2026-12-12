@@ -38,8 +38,8 @@ const DEFAULT_TIMEOUT_MS = 30_000;
 /** Options accepted by the {@link Client} constructor. */
 export interface ClientOptions {
   /**
-   * Bearer credential for write paths (create/update/delete) and for
-   * listing consumers. Falls back to the `HUSH_HUSH_API_KEY` environment
+   * Bearer credential for write paths (create/update/delete), for listing
+   * consumers and for querying the audit log. Falls back to the `HUSH_HUSH_API_KEY` environment
    * variable when not supplied. Also used for {@link Client.getObject}
    * when no `readToken` is set - a write credential already reads any
    * object, unrestricted.
@@ -224,9 +224,9 @@ export class Client {
   }
 
   /**
-   * Lists recorded consumer names. Requires a credential — unlike every
-   * other read in this client, listing needs no id the caller already
-   * holds, so it's gated the same way `GET /objects` is.
+   * Lists recorded consumer names. Requires a credential — listing needs
+   * no id the caller already holds, so it's gated the same way
+   * `GET /objects` is.
    *
    * Called with no filter, resolves with the plain, unpaginated array of
    * every distinct consumer name — hush-hush's own consumer-combobox call
@@ -312,17 +312,20 @@ export class Client {
 
   /**
    * Queries the audit log — every create, read, update, and delete call is
-   * recorded here. Needs no credential. Filters combine with AND when more
-   * than one is given.
+   * recorded here. Requires `apiKey`: the log spans every object, so the
+   * server refuses a consumer `readToken`, and this method never sends it.
+   * Filters combine with AND when more than one is given.
    *
    * hush-hush's `/audit-log` endpoint has no pagination parameters, so this
    * always resolves with the full matching result set as a single array,
    * never a page plus a cursor.
    *
    * @param filter - Optional `objectId`/`caller`/`from`/`to` filters.
+   * @throws {APIError} If the server responds with anything other than 200 (e.g. 401 with no `apiKey`).
    */
   async queryAuditLog(filter: AuditLogFilter = {}): Promise<AuditLogEntry[]> {
     const response = await this.request("GET", "/audit-log", {
+      authenticated: true,
       query: {
         object_id: filter.objectId,
         caller: filter.caller,

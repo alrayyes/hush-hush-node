@@ -49,7 +49,11 @@ describe("pact", () => {
     pact
       .given("the audit log has at least one entry")
       .uponReceiving("a request to query the audit log")
-      .withRequest({ method: "GET", path: "/audit-log" })
+      .withRequest({
+        method: "GET",
+        path: "/audit-log",
+        headers: { Authorization: like("Bearer token") },
+      })
       .willRespondWith({
         status: 200,
         headers: { "Content-Type": "application/json" },
@@ -64,7 +68,7 @@ describe("pact", () => {
       });
 
     await pact.executeTest(async (mockServer) => {
-      const client = new Client(mockServer.url);
+      const client = new Client(mockServer.url, { apiKey: "token" });
       const entries = await client.queryAuditLog();
       if (entries.length < 1) {
         throw new Error("expected at least one audit log entry");
