@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.0.1](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.0.0...sdk-v7.0.1) (2026-12-12)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump @biomejs/biome ([#351](https://github.com/alrayyes/hush-hush-node/issues/351)) ([19121b6](https://github.com/alrayyes/hush-hush-node/commit/19121b658e4b432069dd07d675a4ff0056fbd9bf))
+* send the API key when querying the audit log ([#354](https://github.com/alrayyes/hush-hush-node/issues/354)) ([e02c2ff](https://github.com/alrayyes/hush-hush-node/commit/e02c2ffa3eb1afb3b6a986ebcca7d5b756f23993))
+
 ## [7.0.0](https://github.com/alrayyes/hush-hush-node/compare/sdk-v6.3.47...sdk-v7.0.0) (2026-12-04)
 
 
