@@ -363,7 +363,7 @@ describe("Audit log paging", () => {
     );
   });
 
-  it("sends a zero cursor rather than dropping it", async () => {
+  it("sends a zero after rather than dropping it", async () => {
     const { fetch, requests } = createFakeFetch([{ status: 200, body: "[]" }]);
     const client = new Client("https://hush-hush.test", { apiKey: "token", fetch });
 
