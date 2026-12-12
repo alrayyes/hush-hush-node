@@ -37,10 +37,15 @@ const value = await client.getObject("my-first-secret");
 console.log(`got ${value.byteLength} bytes of sealed ciphertext`);
 
 // The audit log records every read and write; querying it needs the API
-// key, and resolves with the full matching result set
-// (there's no pagination on this endpoint).
-for (const entry of await client.queryAuditLog()) {
-  console.log(entry.action, entry.object_id, entry.timestamp);
+// key, and returns one page at a time (50 entries by default, 500 at most).
+let after = 0;
+for (;;) {
+  const page = await client.queryAuditLog({ limit: 500, after });
+  for (const entry of page) {
+    console.log(entry.action, entry.object_id, entry.timestamp);
+  }
+  if (page.length < 500) break;
+  after = page.at(-1)?.id ?? after;
 }
 
 // Consumers are the "what depends on this" directory objects' used_by
