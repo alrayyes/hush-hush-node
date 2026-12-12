@@ -35,11 +35,15 @@ The SDK SHALL expose typed, Promise-returning methods for creating, retrieving, 
 - **THEN** the SDK sends it as a bearer token, and never sends a consumer read token
 
 ### Requirement: Audit log query
-The SDK SHALL expose a typed method for querying the audit log with optional `objectId`/`caller`/`from`/`to` filters, resolving with the full matching result set as a single typed array. hush-hush's `/audit-log` endpoint has no pagination parameters, so the SDK SHALL NOT invent a cursor or `AsyncIterable` over it.
+The SDK SHALL expose a typed method for querying the audit log with optional `objectId`/`caller`/`actor`/`from`/`to` filters and `limit`/`after`/`before`/`sort`/`order`/`cursor` paging options. Each call SHALL resolve with one page, as the server returns it, and SHALL NOT follow pages on the caller's behalf.
 
 #### Scenario: Query with filters
 - **WHEN** a caller invokes the audit-log query method with one or more filters set
-- **THEN** the SDK sends them as query parameters and resolves with the matching entries, oldest first, as returned by the server
+- **THEN** the SDK sends them as query parameters and resolves with the matching entries, oldest first unless sorted or ordered otherwise, as returned by the server
+
+#### Scenario: Reading past the first page
+- **WHEN** a caller passes the last entry's id as `after`, or as `cursor` for a sorted or ordered query
+- **THEN** the SDK resolves with the entries that follow it
 
 ### Requirement: Typed error mapping
 The SDK SHALL map any non-2xx HTTP response to a typed error carrying the HTTP status code, the parsed error response body, and a request ID when the response provides one — never a bare string or the raw `Response` object.

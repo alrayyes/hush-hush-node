@@ -72,6 +72,23 @@ export interface AuditLogFilter {
   from?: string;
   /** Restrict to entries at or before this ISO-8601 timestamp. */
   to?: string;
+  /**
+   * Restrict to entries authenticated by this verified actor: a token id, or
+   * the admin account's own actor id. Unlike `caller`, it isn't self-reported.
+   */
+  actor?: string;
+  /** Page size. The server's default is 50 and its maximum 500. */
+  limit?: number;
+  /** Restrict to entries recorded after this entry id. */
+  after?: number;
+  /** Restrict to entries recorded before this entry id. */
+  before?: number;
+  /** Sort the whole log by this column instead of by entry id. Page it with `cursor`. */
+  sort?: "object_id" | "action" | "actor";
+  /** Sort direction. The server's default is `asc`. */
+  order?: "asc" | "desc";
+  /** The last entry id of the page you have: returns the entries that follow it. */
+  cursor?: number;
 }
 
 /** Optional filters for {@link Client.listConsumers}. Giving any of these switches the response from a plain name array to a {@link ConsumersPage}. */
@@ -316,11 +333,12 @@ export class Client {
    * server refuses a consumer `readToken`, and this method never sends it.
    * Filters combine with AND when more than one is given.
    *
-   * hush-hush's `/audit-log` endpoint has no pagination parameters, so this
-   * always resolves with the full matching result set as a single array,
-   * never a page plus a cursor.
+   * Resolves with one page: 50 entries unless `limit` says otherwise (500 at
+   * most), oldest first unless `sort` or `order` say otherwise. For the next
+   * page, pass the last entry's `id` as `after`, or as `cursor` when `sort`
+   * or `order` is set. A page shorter than `limit` is the last one.
    *
-   * @param filter - Optional `objectId`/`caller`/`from`/`to` filters.
+   * @param filter - Optional filters and paging options.
    * @throws {APIError} If the server responds with anything other than 200 (e.g. 401 with no `apiKey`).
    */
   async queryAuditLog(filter: AuditLogFilter = {}): Promise<AuditLogEntry[]> {
@@ -331,6 +349,13 @@ export class Client {
         caller: filter.caller,
         from: filter.from,
         to: filter.to,
+        actor: filter.actor,
+        after: filter.after?.toString(),
+        before: filter.before?.toString(),
+        sort: filter.sort,
+        order: filter.order,
+        cursor: filter.cursor?.toString(),
+        limit: filter.limit?.toString(),
       },
     });
     return (await response.json()) as AuditLogEntry[];

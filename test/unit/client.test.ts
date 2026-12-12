@@ -342,3 +342,33 @@ describe("Typed error mapping", () => {
     expect(error).toMatchObject({ status: 401 });
   });
 });
+
+describe("Audit log paging", () => {
+  it("sends every paging, sorting and actor parameter", async () => {
+    const { fetch, requests } = createFakeFetch([{ status: 200, body: "[]" }]);
+    const client = new Client("https://hush-hush.test", { apiKey: "token", fetch });
+
+    await client.queryAuditLog({
+      actor: "admin",
+      limit: 500,
+      after: 10,
+      before: 90,
+      sort: "action",
+      order: "desc",
+      cursor: 42,
+    });
+
+    expect(new URL(requests[0]?.url ?? "").searchParams.toString()).toBe(
+      "actor=admin&after=10&before=90&sort=action&order=desc&cursor=42&limit=500",
+    );
+  });
+
+  it("sends a zero cursor rather than dropping it", async () => {
+    const { fetch, requests } = createFakeFetch([{ status: 200, body: "[]" }]);
+    const client = new Client("https://hush-hush.test", { apiKey: "token", fetch });
+
+    await client.queryAuditLog({ after: 0 });
+
+    expect(requests[0]?.url).toBe("https://hush-hush.test/audit-log?after=0");
+  });
+});
