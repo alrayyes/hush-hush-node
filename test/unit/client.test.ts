@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { APIError, Client } from "../../src/index.js";
 import { createFakeFetch } from "./fake-fetch.js";
 
@@ -206,6 +206,29 @@ describe("Audit log query", () => {
     const url = new URL(requests[0]?.url ?? "");
     expect(url.searchParams.get("object_id")).toBe("my-object");
     expect(url.searchParams.get("caller")).toBe("repo/a");
+  });
+
+  it("sends the API key", async () => {
+    const { fetch, requests } = createFakeFetch([{ status: 200, body: "[]" }]);
+    const client = new Client("https://hush-hush.test", { apiKey: "token", fetch });
+
+    await client.queryAuditLog();
+
+    expect(requests[0]?.headers.get("authorization")).toBe("Bearer token");
+  });
+
+  it("never sends a read token, and rejects with the server's 401", async () => {
+    vi.stubEnv("HUSH_HUSH_API_KEY", undefined);
+    onTestFinished(() => {
+      vi.unstubAllEnvs();
+    });
+    const { fetch, requests } = createFakeFetch([
+      { status: 401, body: JSON.stringify({ error: "unauthorized" }) },
+    ]);
+    const client = new Client("https://hush-hush.test", { readToken: "read-token", fetch });
+
+    await expect(client.queryAuditLog()).rejects.toMatchObject({ status: 401 });
+    expect(requests[0]?.headers.has("authorization")).toBe(false);
   });
 });
 

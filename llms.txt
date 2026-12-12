@@ -7,7 +7,8 @@
 The SDK exposes a single `Client` class for creating, reading, updating and
 deleting sealed objects, querying who accessed them and when, checking what
 else references a given object, and managing the consumer registry those
-references point at. Reads need no credential; writes need an API key. The
+references point at. Writes, listing consumers and querying the audit log
+need an API key; reading an object needs an API key or a read token. The
 package ships both ESM and CommonJS builds and targets Node.js 22+.
 
 ## Docs
