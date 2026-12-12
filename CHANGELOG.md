@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.1.0](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.0.1...sdk-v7.1.0) (2026-12-12)
+
+
+### Features
+
+* page, sort and filter the audit log query ([#357](https://github.com/alrayyes/hush-hush-node/issues/357)) ([ef74a05](https://github.com/alrayyes/hush-hush-node/commit/ef74a05d27d605ff05e8e07d899986193f332faf))
+
 ## [7.0.1](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.0.0...sdk-v7.0.1) (2026-12-12)
 
 
