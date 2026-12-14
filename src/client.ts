@@ -103,7 +103,7 @@ export interface ListConsumersFilter {
 
 interface RequestOptions {
   authenticated?: boolean;
-  /** Sends `apiKey ?? readToken` - see {@link Client.getObject}'s own doc comment. */
+  /** Sends `apiKey ?? readToken` - see {@link Client.getObject} and {@link Client.getObjectUsedBy}. */
   readCredential?: boolean;
   caller?: string | undefined;
   query?: Record<string, string | undefined>;

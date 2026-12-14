@@ -58,12 +58,12 @@ await client.updateConsumer("homelab/new-device", { publicKey: "age1..." });
 The API key is required for write operations (create/update/delete, plus
 adding/updating/deleting a consumer), for listing consumers, for querying
 the audit log, and — unless a narrower `readToken` is set instead — for
-`getObject`; the used-by query and the health check work without one. The
+`getObject` and the used-by query; only the health check works without one. The
 audit log spans every object, so a `readToken` can't read it. `readToken` (or
 `HUSH_HUSH_READ_TOKEN`) is only consulted when `apiKey` isn't set, and
-only ever changes what `getObject` sends - hush-hush scopes it to
-whichever consumer it's bound to, via the object's own recorded
-`usedBy`. A per-call `caller` option, accepted by create/get/update/delete,
+only ever changes what `getObject` and `getObjectUsedBy` send - hush-hush
+scopes it to whichever consumer it's bound to, via the object's own
+recorded `usedBy`. A per-call `caller` option, accepted by create/get/update/delete,
 is optional. The package ships both ESM and CommonJS builds. See the
 [full API reference](https://alrayyes.github.io/hush-hush-node/) for
 everything else. The latest green run's test and coverage reports are at

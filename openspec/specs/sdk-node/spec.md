@@ -26,9 +26,13 @@ The SDK SHALL expose typed, Promise-returning methods for creating, retrieving, 
 - **WHEN** a caller invokes the get method for an existing object
 - **THEN** the SDK resolves with the object's ciphertext exactly as the server sent it (`application/octet-stream`), not a JSON-decoded value
 
-#### Scenario: Unauthenticated read succeeds without a credential
-- **WHEN** a caller invokes a read-only method (used-by, health) on a client constructed without a credential
-- **THEN** the call succeeds, since hush-hush needs no credential for these
+#### Scenario: Health succeeds without a credential
+- **WHEN** a caller invokes the health method on a client constructed without a credential
+- **THEN** the call succeeds, since hush-hush needs no credential for it
+
+#### Scenario: Used-by carries the credential
+- **WHEN** a caller invokes the used-by method
+- **THEN** the SDK sends the API key as a bearer token, or the read token when no API key is set, and sends no header when neither is set
 
 #### Scenario: Audit log query carries the API key
 - **WHEN** a caller with an API key invokes the audit-log query method
