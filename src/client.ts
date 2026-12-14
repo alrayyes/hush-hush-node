@@ -230,13 +230,16 @@ export class Client {
 
   /**
    * Returns the recorded list of consumers for an object — the "what
-   * depends on this" mapping set at creation. Needs no credential.
+   * depends on this" mapping set at creation. Requires a credential: an
+   * API key, or a read token scoped to the consumer.
    *
    * @param slug - The object's slug.
    * @throws {APIError} If the server responds with anything other than 200 (e.g. 404).
    */
   async getObjectUsedBy(slug: string): Promise<UsedBy> {
-    const response = await this.request("GET", `/objects/${encodeURIComponent(slug)}/used-by`);
+    const response = await this.request("GET", `/objects/${encodeURIComponent(slug)}/used-by`, {
+      readCredential: true,
+    });
     return (await response.json()) as UsedBy;
   }
 
