@@ -1,5 +1,12 @@
 # Changelog
 
+## [7.1.6](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.5...sdk-v7.1.6) (2026-12-14)
+
+
+### Bug Fixes
+
+* regenerate client from updated hush-hush spec ([#371](https://github.com/alrayyes/hush-hush-node/issues/371)) ([688faf0](https://github.com/alrayyes/hush-hush-node/commit/688faf0aa2aee1b5cb7296849b417cccf4e51ee2))
+
 ## [7.1.5](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.4...sdk-v7.1.5) (2026-12-14)
 
 
