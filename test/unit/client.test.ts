@@ -162,6 +162,38 @@ describe("Typed resource operations", () => {
     expect(result).toEqual({ used_by: ["repo/a"] });
     expect(requests[0]?.url).toBe("https://hush-hush.test/objects/my-object/used-by");
   });
+
+  it("sends the API key on the used-by call", async () => {
+    const { fetch, requests } = createFakeFetch([
+      { status: 200, body: JSON.stringify({ used_by: [] }) },
+    ]);
+    const client = new Client("https://hush-hush.test", { apiKey: "api-key", fetch });
+
+    await client.getObjectUsedBy("my-object");
+
+    expect(requests[0]?.headers.get("authorization")).toBe("Bearer api-key");
+  });
+
+  it("sends the read token on the used-by call when there is no API key", async () => {
+    const { fetch, requests } = createFakeFetch([
+      { status: 200, body: JSON.stringify({ used_by: [] }) },
+    ]);
+    const client = new Client("https://hush-hush.test", { readToken: "read-token", fetch });
+
+    await client.getObjectUsedBy("my-object");
+
+    expect(requests[0]?.headers.get("authorization")).toBe("Bearer read-token");
+  });
+
+  it("surfaces the server's 401 on used-by when no credential is set", async () => {
+    const { fetch, requests } = createFakeFetch([
+      { status: 401, body: JSON.stringify({ error: "missing or invalid bearer token" }) },
+    ]);
+    const client = new Client("https://hush-hush.test", { fetch });
+
+    await expect(client.getObjectUsedBy("my-object")).rejects.toMatchObject({ status: 401 });
+    expect(requests[0]?.headers.has("authorization")).toBe(false);
+  });
 });
 
 describe("Health, update, and delete", () => {
