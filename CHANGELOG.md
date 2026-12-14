@@ -1,5 +1,13 @@
 # Changelog
 
+## [7.1.5](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.4...sdk-v7.1.5) (2026-12-14)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the bun-dependencies group across 1 directory with 2 updates ([#370](https://github.com/alrayyes/hush-hush-node/issues/370)) ([7fdf09b](https://github.com/alrayyes/hush-hush-node/commit/7fdf09b70c02789b2e632ecad391d038dcb2205b))
+* send the credential on getObjectUsedBy ([#373](https://github.com/alrayyes/hush-hush-node/issues/373)) ([5eea38e](https://github.com/alrayyes/hush-hush-node/commit/5eea38ee8259cf05190fe1bc3029c4ae6d968bfd))
+
 ## [7.1.4](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.3...sdk-v7.1.4) (2026-12-12)
 
 
