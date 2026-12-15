@@ -1,6 +1,6 @@
 {
   "name": "@hush-hush/sdk",
-  "version": "7.1.8",
+  "version": "7.1.9",
   "description": "Official Node.js/TypeScript SDK for hush-hush, generated from its OpenAPI spec",
   "keywords": [
     "hush-hush",
