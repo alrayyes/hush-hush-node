@@ -4,7 +4,6 @@ import { DEFAULT_MAX_RETRIES, fetchWithRetry } from "./retry.js";
 
 type _ObjectMetadata = components["schemas"]["ObjectMetadata"];
 type _UsedBy = components["schemas"]["UsedBy"];
-type _Health = components["schemas"]["Health"];
 type _AuditLogEntry = components["schemas"]["AuditLogEntry"];
 type _ConsumerEntry = components["schemas"]["ConsumerEntry"];
 type _ConsumersPage = components["schemas"]["ConsumersPage"];
@@ -13,8 +12,6 @@ type _ConsumersPage = components["schemas"]["ConsumersPage"];
 export interface ObjectMetadata extends _ObjectMetadata {}
 /** The consumers (repos or hosts) recorded as depending on an object. */
 export interface UsedBy extends _UsedBy {}
-/** hush-hush's liveness response. */
-export interface Health extends _Health {}
 /** One recorded create, read, update, or delete call. */
 export interface AuditLogEntry extends _AuditLogEntry {}
 /** The kind of call an {@link AuditLogEntry} recorded. */
@@ -139,12 +136,6 @@ export class Client {
     this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
     this.maxRetries = options.maxRetries ?? DEFAULT_MAX_RETRIES;
     this.fetchImpl = options.fetch ?? fetch;
-  }
-
-  /** Answers whether the server process is up. Needs no credential. */
-  async health(): Promise<Health> {
-    const response = await this.request("GET", "/healthz");
-    return (await response.json()) as Health;
   }
 
   /**

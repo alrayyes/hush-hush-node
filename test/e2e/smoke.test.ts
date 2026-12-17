@@ -14,8 +14,6 @@ const apiKey = process.env["HUSH_HUSH_API_KEY"];
 describe.skipIf(!baseUrl || !apiKey)("e2e smoke", () => {
   it("reaches a real hush-hush instance and round-trips an object", async () => {
     const client = new Client(baseUrl ?? "", apiKey !== undefined ? { apiKey } : {});
-    expect(await client.health()).toEqual({ status: "ok" });
-
     const id = `hush-hush-node-e2e-${Date.now()}`;
     await client.createObject(id, new Uint8Array([1, 2, 3]));
     const fetched = await client.getObject(id);

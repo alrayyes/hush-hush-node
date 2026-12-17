@@ -11,7 +11,7 @@ SPEC_COMMIT=$(git -C hush-hush rev-parse HEAD)
 OUT=src/generated/types.ts
 
 mkdir -p src/generated
-bunx openapi-typescript hush-hush/api/openapi.yaml -o "$OUT"
+bunx openapi-typescript hush-hush/api/openapi.sdk.yaml -o "$OUT"
 
 # openapi-typescript already stamps its own generated-file banner; this adds
 # the pinned spec commit so a maintainer can trace a release back to the

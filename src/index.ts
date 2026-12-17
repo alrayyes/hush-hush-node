@@ -6,7 +6,6 @@ export type {
   ConsumerEntry,
   ConsumersPage,
   ConsumersResult,
-  Health,
   ListConsumersFilter,
   ObjectMetadata,
   UsedBy,

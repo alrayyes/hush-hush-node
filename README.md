@@ -58,7 +58,7 @@ await client.updateConsumer("homelab/new-device", { publicKey: "age1..." });
 The API key is required for write operations (create/update/delete, plus
 adding/updating/deleting a consumer), for listing consumers, for querying
 the audit log, and — unless a narrower `readToken` is set instead — for
-`getObject` and the used-by query; only the health check works without one. The
+`getObject` and the used-by query. The
 audit log spans every object, so a `readToken` can't read it. `readToken` (or
 `HUSH_HUSH_READ_TOKEN`) is only consulted when `apiKey` isn't set, and
 only ever changes what `getObject` and `getObjectUsedBy` send - hush-hush

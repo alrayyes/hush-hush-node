@@ -196,14 +196,7 @@ describe("Typed resource operations", () => {
   });
 });
 
-describe("Health, update, and delete", () => {
-  it("reports the server as up", async () => {
-    const { fetch } = createFakeFetch([{ status: 200, body: JSON.stringify({ status: "ok" }) }]);
-    const client = new Client("https://hush-hush.test", { fetch });
-
-    expect(await client.health()).toEqual({ status: "ok" });
-  });
-
+describe("Update and delete", () => {
   it("replaces an object's value", async () => {
     const { fetch, requests } = createFakeFetch([
       { status: 200, body: JSON.stringify({ slug: "my-object" }) },
