@@ -1,5 +1,16 @@
 # Changelog
 
+## [8.0.0](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.21...sdk-v8.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* Client.health() and the Health type are removed.
+
+### Features
+
+* generate from the filtered sdk spec ([#407](https://github.com/alrayyes/hush-hush-node/issues/407)) ([c6d9b06](https://github.com/alrayyes/hush-hush-node/commit/c6d9b06c7a0850fd18ca8a72bb75c9a846160408))
+
 ## [7.1.21](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.20...sdk-v7.1.21) (2026-12-17)
 
 
