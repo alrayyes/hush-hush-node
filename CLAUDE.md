@@ -21,7 +21,7 @@ specific to this repo.
   `hush-hush/api/openapi.sdk.yaml` — not this repo's own spec. Clone with
   `--recurse-submodules`. A spec change belongs in hush-hush; this repo
   picks it up on the next scheduled regeneration.
-- **The generated-type re-exports (`ObjectMetadata`, `UsedBy`, `Health`,
+- **The generated-type re-exports (`ObjectMetadata`, `UsedBy`,
   `AuditLogEntry`) are `interface X extends _X {}`, not bare `type X =
 components["schemas"]["X"]` aliases.** TypeDoc can't attach a stable
   symbol or documentation to an indexed-access type alias — it reflects
