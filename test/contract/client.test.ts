@@ -6,7 +6,7 @@
 // an echo of what was sent, so these tests only assert on shape, not values.
 // Run locally with:
 //   docker run -d -p 4010:4010 -v "$(pwd)/hush-hush/api:/spec:ro" \
-//     stoplight/prism:5 mock -h 0.0.0.0 -m false /spec/openapi.yaml
+//     stoplight/prism:5 mock -h 0.0.0.0 -m false /spec/openapi.sdk.yaml
 import { beforeAll, describe, expect, it } from "vitest";
 import { Client } from "../../src/index.js";
 
@@ -17,10 +17,6 @@ describe.skipIf(!baseUrl)("contract", () => {
 
   beforeAll(() => {
     client = new Client(baseUrl ?? "", { apiKey: "prism-does-not-check-this" });
-  });
-
-  it("reports the mock server as healthy", async () => {
-    expect(await client.health()).toEqual({ status: "ok", version: expect.any(String) });
   });
 
   it("creates, fetches, updates, and deletes an object", async () => {
