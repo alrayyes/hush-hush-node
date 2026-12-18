@@ -312,6 +312,7 @@ jobs:
         run: |
           mv site/reports/coverage/cobertura-coverage.xml site/reports/coverage/coverage.xml
           cp scripts/reports-index.html site/reports/index.html
+          python3 scripts/tests-index.py site/reports/tests
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         if: github.event_name == 'push'
         with:
