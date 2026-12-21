@@ -63,13 +63,13 @@
     "source-map-js": "1.2.2"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
+    "@biomejs/biome": "2.6.11",
     "@commitlint/cli": "21.3.0",
     "@commitlint/config-conventional": "21.3.0",
     "@pact-foundation/pact": "17.1.4",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "5.1.2",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "markdownlint-cli2": "0.24.2",
     "openapi-typescript": "7.13.0",
     "sort-package-json": "4.1.0",
