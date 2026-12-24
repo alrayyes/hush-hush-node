@@ -27,3 +27,4 @@ Markdown
 ESM
 SDK
 dotfiles
+Knip
