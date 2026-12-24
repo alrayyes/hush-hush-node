@@ -11,6 +11,7 @@
         "TypeDoc",
         "ci",
         "commitlint",
+        "Knip",
         "dotfiles",
         "json",
         "lefthook",

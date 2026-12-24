@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "project": ["**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}!", "!test/**!"],
+  // The hush-hush submodule is another repo, here for its spec.
+  "ignore": ["hush-hush/**"],
+  // scripts/generate.sh runs it through bunx.
+  "ignoreDependencies": ["openapi-typescript"],
+  // Generated from the OpenAPI spec.
+  "ignoreIssues": { "src/generated/**": ["types"] }
+}

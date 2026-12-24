@@ -44,6 +44,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: knip
+      run: bun run knip
+
     - name: typecheck
       run: bun run typecheck
 
