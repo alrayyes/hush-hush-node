@@ -1,5 +1,12 @@
 # Changelog
 
+## [8.0.1](https://github.com/alrayyes/hush-hush-node/compare/sdk-v8.0.0...sdk-v8.0.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps-dev:** bump the bun-dependencies group across 1 directory with 2 updates ([#414](https://github.com/alrayyes/hush-hush-node/issues/414)) ([15866c5](https://github.com/alrayyes/hush-hush-node/commit/15866c5034c5a6de520ee47b7d4b54d7d8b506e9))
+
 ## [8.0.0](https://github.com/alrayyes/hush-hush-node/compare/sdk-v7.1.21...sdk-v8.0.0) (2026-12-17)
 
 
