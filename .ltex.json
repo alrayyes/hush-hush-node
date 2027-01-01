@@ -27,7 +27,8 @@
         "UPPERCASE_SENTENCE_START",
         "EN_COMPOUNDS_HAND_WRITTEN",
         "PREPOSITION_VERB",
-        "A_INFINITIVE"
+        "A_INFINITIVE",
+        "DATE_NEW_YEAR"
       ]
     }
   }
